@@ -1,0 +1,210 @@
+/* Maorm Srae. Keep the drawing on a fixed dark ground in both site themes. */
+#maorm-srae {--ms-pad:clamp(24px,3vw,44px);grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);}
+#maorm-srae .feature-art {
+  grid-row:1/3;grid-column:1;
+  padding:clamp(20px,2.2vw,32px);
+  gap:20px;
+  position:relative;
+  align-items:center;
+  justify-content:center;
+  color:#f2fcfb;
+  background:
+    radial-gradient(ellipse at 14% 49%,#0e5a5038,transparent 50%),
+    radial-gradient(ellipse at 60% 55%,#0d456635,transparent 65%),
+    radial-gradient(ellipse at 100% 10%,#41415240,transparent 65%),
+    radial-gradient(#89d5cd19 .9px,transparent 1px) 50% 50% / 14px 14px,
+    #061820;
+  border-right:1px solid var(--line);
+}
+.feature-art .equipment-art {position:absolute;width:0;height:0;overflow:hidden;}
+#ms-caption,.ms-grid,#device-detail {width:min(100%,550px);}
+#ms-caption {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  padding-bottom:15px;border-bottom:1px solid #d4eff124;
+}
+#ms-caption span:first-child {font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c6dde0;}
+.ms-hint {font-size:12px;color:#abc4cc;}
+.ms-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  text-align:center;
+}
+.ms-grid .cafe {color:#8df2c4;}
+.ms-grid .guest {color:#8bd6ff;}
+.ms-grid .video {color:#ffcb8d;}
+.ms-grid strong {font-size:14px;line-height:1.2;letter-spacing:-.01em;padding-bottom:11px;}
+.ms-grid .ms-wires {grid-column:1/-1;width:100%;height:43px;overflow:hidden;}
+.ms-device {
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  width:94%;margin:auto;gap:2px;min-width:0;
+  padding:6px 0 9px;
+  background:none;
+  border:1px solid transparent;
+  border-radius:14px;
+  font-size:13px;font-weight:550;line-height:1.35;
+  transition:border-color .2s,background-color .2s;
+}
+.ms-device span:last-child {color:#e2eef2;}
+.ms-device[aria-pressed="true"] {
+  background:color-mix(in srgb,currentColor 8%,transparent);
+  border-color:color-mix(in srgb,currentColor 58%,transparent);
+  box-shadow:inset 0 0 14px #d4ffff0c;
+}
+.ms-device:focus-visible {outline:2px solid #fff;outline-offset:1px;}
+.ms-device:disabled {cursor:default;opacity:1;}
+.ms-device svg {width:100%;max-width:151px;height:auto;stroke:none;stroke-width:1;fill:initial;pointer-events:none;}
+#device-detail {
+  display:flex;gap:12px;align-items:center;min-height:70px;padding:12px 17px;
+  border-radius:12px;line-height:1.5;font-size:14px;
+  border:1px solid #bddff224;background:#153038ad;color:#dcecf1;
+}
+#device-detail::before {
+  content:"i";font:italic 700 15px/17px Georgia,serif;text-align:center;flex:none;
+  width:19px;height:19px;border:1.6px solid #93dcbd;color:#a2f3cc;border-radius:100%;
+}
+.ms-place {display:inline-flex;gap:4px;align-items:center;font-size:13px;}
+.ms-place .glyph {width:15px;height:15px;}
+#ms-title {font-size:clamp(32px,3.1vw,45px);line-height:1.04;margin:22px 0 16px;}
+.ms-heading {align-self:end;padding:var(--ms-pad) var(--ms-pad) 0;}
+#maorm-srae .feature-copy {align-self:start;padding:0 var(--ms-pad) var(--ms-pad);}
+.ms-counts {
+  margin:23px 0 0;display:grid;width:100%;grid-template-columns:repeat(3,1fr);
+  padding:18px 0;border-block:1px solid var(--line);
+}
+.ms-counts>div {display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-width:0;}
+.ms-counts>div+div {border-left:1px solid var(--line);}
+.ms-counts dt {font-size:13px;color:var(--muted);text-align:center;}
+.ms-counts dd {margin:0;color:var(--accent);font-size:33px;letter-spacing:-.05em;font-weight:680;line-height:1.1;font-variant-numeric:tabular-nums;}
+#maorm-srae .field-link {display:inline-flex;gap:5px;align-items:center;margin-top:18px;}
+#maorm-srae .field-link svg {width:15px;height:15px;}
+#reader:has(.ms-roles) {max-width:min(785px,calc(100% - 30px));}
+#reader .ms-overview {margin:16px 0 20px;}
+.ms-roles {display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.ms-roles>div {padding:18px;border:1px solid var(--line);background:var(--subtle);border-radius:15px;}
+#reader .ms-roles h3 {margin:0 0 4px;font-size:22px;}
+.ms-roles span {font-size:13px;font-weight:650;color:var(--accent);}
+.ms-roles p {margin:10px 0 0;}
+@media(max-width:980px){
+  #maorm-srae {--ms-pad:clamp(24px,3vw,44px);grid-template-columns:minmax(0,1fr);}
+  #maorm-srae .feature-art {grid-row:auto;grid-column:auto;border-top:1px solid var(--line);border-right:0;border-bottom:1px solid var(--line);padding-block:28px;}
+  #maorm-srae .feature-copy {padding:24px 30px 28px;}
+  .ms-heading {padding:25px 30px 5px;}
+  #ms-title br {display:none;}
+}
+@media(max-width:620px){
+  #maorm-srae .feature-art {padding:18px 12px;gap:15px;}
+  #ms-caption span:first-child {font-size:10px;letter-spacing:.04em;}
+  .ms-hint {font-size:11px;}
+  #ms-caption {padding-bottom:10px;}
+  .ms-grid strong {font-size:13px;padding-bottom:7px;}
+  .ms-device {font-size:12px;width:97%;min-height:100%;border-radius:10px;}
+  .ms-grid .ms-wires {height:31px;}
+  #device-detail {font-size:13px;min-height:84px;padding:11px 12px;gap:9px;}
+  .ms-heading {padding:20px 19px 6px;}
+  #maorm-srae .feature-copy {padding:19px;}
+  #ms-title {font-size:29px;margin:17px 0 12px;}
+  #ms-title br {display:initial;}
+  .ms-counts {margin-top:16px;padding:14px 0;grid-template-columns:1fr 1fr 1.15fr;}
+  .ms-counts dd {font-size:28px;}
+  .ms-counts dt,.ms-place {font-size:12px;}
+  .ms-roles {grid-template-columns:1fr;}
+}
+@media(max-width:400px){
+  .ms-device {font-size:11px;}
+  #maorm-srae .tags {display:grid;grid-template-columns:auto auto;}
+  #maorm-srae .project-meta {flex-wrap:wrap;}
+  .ms-counts dt {font-size:11px;}
+}
+@media(max-width:355px){
+  #ms-title {font-size:25px;}
+  .ms-heading {padding:18px 15px 3px;}
+  .ms-grid strong {font-size:12px;}
+  .ms-device {font-size:10px;}
+  #maorm-srae .feature-copy {padding:20px 15px;}
+}
+
+/* My journey. Group overlapping roles and keep the internship search separate. */
+.journey-layout {display:block;}
+#timeline {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px clamp(27px,5vw,75px);
+  align-items:start;
+  padding:0;
+}
+.work-track {grid-row:1/3;}
+.next-track {grid-column:2;}
+.track-group {min-width:0;}
+#timeline[data-view="work"],#timeline[data-view="education"] {grid-template-columns:1fr;}
+.track-group h3,.achieve-header h3 {
+  font-size:24px;
+  display:flex;align-items:center;gap:12px;
+  letter-spacing:-.035em;
+}
+.track-group h3 {padding:0 0 17px;margin-bottom:21px;border-bottom:1px solid var(--line);}
+.track-group h3 .glyph,.achieve-header h3 .glyph {
+  flex:none;width:35px;height:35px;padding:7px;background:var(--accent-bg);color:var(--accent);border-radius:10px;
+}
+.track-group .milestone {padding:0 0 23px 30px;margin-left:15px;}
+.track-group .milestone:last-child {padding-bottom:0;border-left-color:transparent;}
+.track-group .milestone summary {gap:3px;padding-right:43px;}
+.track-group .milestone summary::before {left:-37px;top:3px;width:12px;height:12px;}
+.track-group .milestone summary::after {
+  top:12px;font-size:20px;font-weight:400;color:var(--muted);
+  line-height:31px;width:33px;height:33px;
+}
+.track-group .milestone summary:hover::after,.track-group .milestone[open] summary::after {
+  color:var(--accent);background:var(--accent-bg);border-color:transparent;
+}
+.track-group .when {font-size:12px;}
+.track-group strong {font-size:21px;font-weight:650;text-wrap:pretty;}
+.track-group .milestone p {font-size:15px;line-height:1.55;margin:9px 0 0;max-width:68ch;}
+.track-group .text-link {margin:10px 0 0;font-size:14px;}
+.next-track {
+  border-radius:16px;padding:21px 24px 23px;
+  background:linear-gradient(130deg,var(--accent-bg) 0%,var(--surface) 115%);
+  border:1px solid color-mix(in srgb,var(--line) 75%,var(--accent));
+}
+.next-track h3 {font-size:15px;color:var(--accent);letter-spacing:0;margin:0 0 12px;padding:0;gap:7px;border:0;}
+.next-track h3 .glyph {width:19px;height:19px;padding:0;background:none;}
+.next-track .milestone {padding:0;margin-left:0;border:0;}
+.next-track .milestone summary::before {display:none;}
+.next-track .milestone[open] summary::after {background:var(--surface);}
+.achievements {margin-top:36px;padding:24px 28px 26px;}
+.achieve-header {display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+.achievements>ul {display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:19px 0 0;}
+.achievements>ul li {padding:0;border-top:0;line-height:1.45;}
+.achievements>ul li+li {padding-left:20px;border-left:1px solid var(--line);}
+.achievements strong {font-size:16px;font-weight:650;letter-spacing:-.02em;margin:0 0 5px;}
+.achievements .button {margin:0;min-height:41px;padding:8px 14px;}
+@media(max-width:980px){
+  .achievements>ul {grid-template-columns:1fr 1fr;}
+  .achievements>ul li:nth-child(3) {padding:0;border:0;}
+  .track-group .milestone {padding-left:23px;margin-left:9px;}
+  .track-group .milestone summary::before {left:-30px;}
+  .next-track .milestone {padding-left:0;margin:0;}
+}
+@media(max-width:800px){
+  #timeline {grid-template-columns:minmax(0,1fr);gap:32px;}
+  .next-track,.work-track {grid-column:auto;grid-row:auto;}
+  #experience .section-head {gap:18px;}
+  .track-group .milestone summary {min-height:56px;}
+  .track-group strong {font-size:20px;}
+}
+@media(max-width:620px){
+  .track-group h3,.achieve-header h3 {font-size:22px;}
+  .track-group h3 {margin-bottom:18px;padding-bottom:13px;}
+  .track-group .when {font-size:11px;letter-spacing:.015em;}
+  .track-group .milestone summary {padding-right:38px;}
+  .track-group .milestone p {font-size:14px;}
+  .track-group strong {font-size:19px;}
+  .next-track {padding:19px;}
+  .next-track h3 {font-size:15px;padding:0;margin-bottom:10px;}
+  .achievements {padding:19px;margin-top:22px;}
+  .achievements>ul {grid-template-columns:1fr;gap:0;margin-top:15px;}
+  .achievements>ul li,.achievements>ul li+li {padding:13px 0;border-left:0;border-top:1px solid var(--line);}
+  .achievements>ul li:last-child {padding-bottom:0;}
+  .achievements strong {margin-bottom:2px;}
+  .achievements .button {padding:7px 10px;font-size:13px;}
+}
+
