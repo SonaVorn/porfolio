@@ -1,4 +1,4 @@
-# Sona Vorn | Portfolio V9
+# Sona Vorn | Portfolio
 
 This is a complete static website. Extract the ZIP before opening it. The site includes its own JavaScript, styles, font, photos, social preview and public CV. It needs no build step, account, API keys or database.
 
